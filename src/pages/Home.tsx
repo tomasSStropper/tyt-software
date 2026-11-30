@@ -6,10 +6,10 @@ import { FormSheet, ProcessSheet, ServicesSheet } from '../components/crt/InfoSh
 import { PosterCanvas } from '../components/crt/PosterCanvas'
 import { ProjectSheet } from '../components/crt/ProjectSheet'
 import { TextBlock } from '../components/crt/TextBlock'
+import { Hero } from '../components/hero/Hero'
 import type { Experience } from '../experience/Experience'
 import { ANCHORS, TL, type AnchorId } from '../experience/timeline'
 import { getUnit, installUnit } from '../experience/unit'
-import { CONTACT } from '../i18n/dictionary'
 import { useLang } from '../i18n/LanguageContext'
 import { usePageMeta } from '../lib/usePageMeta'
 
@@ -47,6 +47,8 @@ export function Home() {
   const [webgl, setWebgl] = useState(canRunWebGL)
   const [loaded, setLoaded] = useState(false)
   const [open, setOpen] = useState<Open>(null)
+  const [atTop, setAtTop] = useState(true)
+  const [leftHero, setLeftHero] = useState(false)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const journeyRef = useRef<HTMLDivElement>(null)
   const expRef = useRef<Experience | null>(null)
@@ -96,12 +98,22 @@ export function Home() {
     expRef.current?.setLang(lang)
   }, [lang])
 
+  useEffect(() => {
+    const onScroll = () => {
+      setAtTop(window.scrollY < 24)
+      if (window.scrollY > window.innerHeight * 0.5) setLeftHero(true)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   // con una capa abierta la escena se atenúa, pero sigue viva detrás
   useEffect(() => {
     expRef.current?.setDim(open ? 0.22 : 1)
-    // tapada por una capa, la escena deja de dibujarse: ahorra batería y GPU
-    expRef.current?.setPaused(Boolean(open))
-  }, [open])
+    // tapada por una capa o por el hero, la escena deja de dibujarse: ahorra batería y GPU
+    expRef.current?.setPaused(Boolean(open) || atTop)
+  }, [open, atTop, loaded])
 
   // el menú y los enlaces usan #hash: si la página carga con uno, salta ahí
   useEffect(() => {
@@ -144,27 +156,6 @@ export function Home() {
     </>
   )
 
-  const heroBlock = (
-    <TextBlock
-      as="h1"
-      id="hero-title"
-      title={h.kicker}
-      action={
-        <div className="tblock__actions">
-          <a className="tlink" href={CONTACT.agendaUrl('hero')}>
-            {h.book}
-          </a>
-          <Link className="tlink" to="/#proyectos">
-            {h.seeWork}
-          </Link>
-        </div>
-      }
-    >
-      <p>{h.title}</p>
-      <p className="tblock__soft">{h.body}</p>
-    </TextBlock>
-  )
-
   const blocks = [
     {
       id: 'services' as const,
@@ -199,11 +190,7 @@ export function Home() {
   if (!webgl) {
     return (
       <>
-        <div className="static-hero">
-          <div className="static-hero__grid" aria-hidden="true" />
-          <img className="static-hero__bot" src="/characters/tyt-avatar.webp" alt={h.avatarAlt} width={500} height={500} />
-          <div style={{ position: 'relative' }}>{heroBlock}</div>
-        </div>
+        <Hero />
 
         <section className="static-section" id="proyectos" aria-labelledby="st-projects">
           <h2 className="display" id="st-projects" style={{ fontSize: '2rem' }}>
@@ -241,7 +228,7 @@ export function Home() {
   // ── Experiencia completa ──
   return (
     <>
-      <div className="loader" data-done={loaded} role="status" aria-live="polite" aria-hidden={loaded}>
+      <div className="loader" data-done={loaded || !leftHero} role="status" aria-live="polite" aria-hidden={loaded || !leftHero}>
         <div className="loader__box">
           <span className="display loader__word">{h.loading}</span>
           <span className="loader__pill">
@@ -263,7 +250,7 @@ export function Home() {
           <span key={id} id={id} className="journey__anchor" style={{ top: `calc(var(--u) * ${ANCHORS[id]})` }} />
         ))}
 
-        <div className="hero-copy on-scene">{heroBlock}</div>
+        <Hero onScene />
 
         {/* La galería vive en el lienzo; esta lista la hace alcanzable con teclado y lector de pantalla */}
         <div className="kbd-list">
