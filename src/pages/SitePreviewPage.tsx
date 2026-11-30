@@ -86,7 +86,7 @@ function Slot({ text, dark = false }: { text: string; dark?: boolean }) {
   return (
     <p
       className={`flex items-start gap-2.5 rounded-xl border border-dashed px-3 py-2.5 text-sm leading-snug ${
-        dark ? 'border-white/45 bg-white/10 text-white' : 'border-(--mx-line) bg-(--mx-surface) text-(--mx-soft)'
+        dark ? 'border-white/50 bg-black/15 text-white' : 'border-(--mx-line) bg-(--mx-surface) text-(--mx-soft)'
       }`}
     >
       <Tag />
