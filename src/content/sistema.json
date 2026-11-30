@@ -1,0 +1,119 @@
+{
+  "path": "/sistema",
+  "metaTitle": "Contestá a tiempo, también de noche | TyT",
+  "metaDescription": "Un sistema que atiende, agenda y te recuerda a quién seguirle, con una persona en los momentos que importan. Agendá una llamada sin costo con TyT Software & Solutions, Costa Rica.",
+  "kicker": "Para negocios que atienden por mensaje",
+  "title": "Contestá a tiempo, también de noche.",
+  "sub": "Instalamos un sistema que atiende, agenda y te recuerda a quién seguirle. Vos entrás en los momentos que importan: el precio, el cierre y el cobro.",
+  "ctaNote": "Por videollamada. Hablás directo con el equipo de TyT.",
+  "problemsTitle": "Mientras atendés, los mensajes esperan.",
+  "problems": [
+    {
+      "name": "Te escriben de noche",
+      "desc": "Contestás al día siguiente y esa persona ya pudo haber reservado en otro lado."
+    },
+    {
+      "name": "Preguntan lo mismo",
+      "desc": "Horario, precio, ubicación, disponibilidad. Las mismas respuestas, a mano, todos los días."
+    },
+    {
+      "name": "Nadie da seguimiento",
+      "desc": "Quien dijo «lo pienso» no vuelve a saber de vos. Y vos no tenés tiempo de escribirle."
+    }
+  ],
+  "problemsClose": "No es falta de ganas. Una persona no puede estar pegada al celular todo el día.",
+  "solutionTitle": "Un sistema que trabaja solo. Y personas donde importa.",
+  "solution": [
+    {
+      "name": "Atiende",
+      "desc": "Contesta al momento, de día o de noche, con la información de tu negocio. Y avisa que es un asistente automático."
+    },
+    {
+      "name": "Agenda",
+      "desc": "Ofrece los horarios libres, aparta el espacio y manda el recordatorio."
+    },
+    {
+      "name": "Da seguimiento",
+      "desc": "Anota a cada cliente y te recuerda a quién escribirle y cuándo."
+    }
+  ],
+  "humanTitle": "Vos decidís lo importante.",
+  "human": [
+    "Precios, descuentos y cobros esperan tu sí.",
+    "Si alguien pide hablar con una persona, el sistema te pasa la conversación completa.",
+    "Una persona de TyT lo instala con vos, lo revisa y lo ajusta."
+  ],
+  "proofTitle": "Lo probamos primero en casa.",
+  "proof": "TyT es su primera prueba. Antes de ofrecer este sistema, lo probamos con los mensajes que nos llegan por Instagram.",
+  "proofPoints": [
+    "Hablás directo con el equipo de TyT.",
+    "Alcance, fechas y precio por escrito antes de empezar.",
+    "Hecho en San Vito, Coto Brus, para negocios de todo Costa Rica."
+  ],
+  "stepsTitle": "Cómo empezamos.",
+  "steps": [
+    {
+      "name": "Llamada de diagnóstico",
+      "desc": "Nos contás cómo te llegan hoy los clientes y dónde se te escapan. Te decimos con franqueza si te podemos ayudar."
+    },
+    {
+      "name": "Propuesta por escrito",
+      "desc": "Qué se instala, qué necesitamos de vos, en qué fechas y cuánto cuesta. Sin sorpresas después."
+    },
+    {
+      "name": "Instalación y ajustes",
+      "desc": "Lo dejamos funcionando con tu información y lo afinamos con las conversaciones reales."
+    }
+  ],
+  "pricesTitle": "Precios claros desde el inicio.",
+  "prices": [
+    {
+      "name": "Automatización simple",
+      "price": "US$300",
+      "desc": "Un solo paso que hoy hacés a mano. Por ejemplo, contestar las preguntas de siempre o recordar una cita."
+    },
+    {
+      "name": "Automatización con varios pasos",
+      "price": "US$500",
+      "desc": "Atiende, agenda y anota al cliente, conectada a tu agenda o a una hoja."
+    },
+    {
+      "name": "Sistema a medida",
+      "price": "Desde US$700",
+      "desc": "Varias piezas que hablan entre sí, con base de datos y un panel para vos. Se cotiza según el caso."
+    }
+  ],
+  "pricesNote": "La llamada de diagnóstico no tiene costo. Pagás el 50% al inicio y el resto por hitos, según lo que diga la propuesta. Si algo se cobra cada mes, como los mensajes que cobra Meta, te lo decimos antes de empezar.",
+  "faq": [
+    {
+      "q": "¿Mis clientes van a saber que les contesta un sistema?",
+      "a": "Sí. El asistente se presenta como asistente automático, no como una persona. La gente confía más cuando sabe con quién habla."
+    },
+    {
+      "q": "¿Qué pasa si le preguntan algo que no sabe?",
+      "a": "No inventa. Le dice al cliente que una persona le va a responder y te avisa a vos con la conversación completa."
+    },
+    {
+      "q": "¿Funciona con WhatsApp e Instagram?",
+      "a": "Instagram es el canal que ya probamos de punta a punta. WhatsApp, correo y formularios web los revisamos con vos en la llamada, según los canales que usés."
+    },
+    {
+      "q": "¿Tengo que saber de tecnología?",
+      "a": "No. Lo instalamos con vos, te enseñamos a usarlo y lo ajustamos con lo que vaya pasando."
+    },
+    {
+      "q": "¿Cuánto tarda en estar listo?",
+      "a": "Depende de lo que haga falta. La propuesta trae las fechas por escrito, y también lo que necesitamos de vos para cumplirlas."
+    },
+    {
+      "q": "¿Qué pasa con los datos de mis clientes?",
+      "a": "Se tratan según la Ley 8968 de protección de datos personales. No los vendemos. Podés pedir que los borremos cuando quieras."
+    },
+    {
+      "q": "¿La llamada tiene algún costo?",
+      "a": "No. Es una llamada de diagnóstico: entendemos tu caso y te decimos qué conviene arreglar primero, aunque no trabajemos juntos."
+    }
+  ],
+  "finalTitle": "Contanos cómo te llegan hoy los clientes.",
+  "finalSub": "En una llamada vemos dónde se te escapan y qué conviene automatizar primero."
+}

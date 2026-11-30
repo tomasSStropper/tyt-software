@@ -13,6 +13,7 @@ const NichePage = lazy(() => import('./pages/NichePage').then((m) => ({ default:
 const LegalPage = lazy(() => import('./pages/LegalPage').then((m) => ({ default: m.LegalPage })))
 const DiagnosisPage = lazy(() => import('./pages/DiagnosisPage').then((m) => ({ default: m.DiagnosisPage })))
 const ProposalPage = lazy(() => import('./pages/ProposalPage').then((m) => ({ default: m.ProposalPage })))
+const SystemPage = lazy(() => import('./pages/SystemPage').then((m) => ({ default: m.SystemPage })))
 const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })))
 
 /** Rayas de interferencia sobre el DOM (el lienzo dibuja las suyas). */
@@ -27,6 +28,13 @@ function Shell() {
   const { t } = useLang()
   const { pathname } = useLocation()
   const isHome = pathname === '/'
+  if (pathname.replace(/\/+$/, '') === '/sistema') {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-paper" />}>
+        <SystemPage />
+      </Suspense>
+    )
+  }
   if (pathname.startsWith('/diagnostico/') || pathname.startsWith('/propuesta/')) {
     return (
       <Suspense fallback={<div className="min-h-screen bg-slate-50" />}>

@@ -97,9 +97,51 @@ ${n.faq.map((f) => `          <dt>${esc(f.q)}</dt>\n          <dd>${esc(f.a)}</d
   },
 }))
 
+/**
+ * Página de los anuncios de Meta: sus textos salen de src/content/sistema.json,
+ * el mismo archivo que usa la página.
+ */
+const S = JSON.parse(readFileSync(join(root, 'src', 'content', 'sistema.json'), 'utf8'))
+const SYSTEM = {
+  path: S.path,
+  title: S.metaTitle,
+  description: S.metaDescription,
+  body: `
+        <p>TyT Software &amp; Solutions — San Vito, Costa Rica</p>
+        <h1>${esc(S.title)}</h1>
+        <p>${esc(S.sub)}</p>
+        <p><a href="https://agenda.tytsoftware.com/?utm_source=tytsoftware&amp;utm_medium=sistema">Agendá una llamada sin costo</a></p>
+
+        <h2>${esc(S.problemsTitle)}</h2>
+        <ul>
+${S.problems.map((p) => `          <li>${esc(p.name)}. ${esc(p.desc)}</li>`).join('\n')}
+        </ul>
+
+        <h2>${esc(S.solutionTitle)}</h2>
+        <ul>
+${S.solution.map((p) => `          <li>${esc(p.name)}. ${esc(p.desc)}</li>`).join('\n')}
+${S.human.map((h) => `          <li>${esc(h)}</li>`).join('\n')}
+        </ul>
+
+        <h2>${esc(S.pricesTitle)}</h2>
+        <ul>
+${S.prices.map((p) => `          <li>${esc(p.name)}: ${esc(p.price)}. ${esc(p.desc)}</li>`).join('\n')}
+        </ul>
+        <p>${esc(S.pricesNote)}</p>
+
+        <h2>Preguntas frecuentes</h2>
+        <dl>
+${S.faq.map((f) => `          <dt>${esc(f.q)}</dt>\n          <dd>${esc(f.a)}</dd>`).join('\n')}
+        </dl>
+
+        <p><a href="/privacidad-agenda">Privacidad</a> · <a href="/condiciones-agenda">Condiciones</a></p>
+      `,
+}
+
 // Mismos textos (en español) que cada página le pasa a usePageMeta.
 const ROUTES = [
   ...NICHES,
+  SYSTEM,
   {
     path: '/arenadesk',
     title: 'ArenaDesk — Software white-label para academias | TyT',
