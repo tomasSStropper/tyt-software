@@ -33,7 +33,6 @@ A los datos que nos dejás en **tytsoftware.com**, incluida la página `/sistema
 | Tu negocio | Sí | Entender tu caso |
 | «¿Qué se te escapa hoy?» | No | Preparar la respuesta |
 | Origen del anuncio (datos `utm_*` del enlace: fuente, campaña, pieza) | Automático | Saber qué anuncio te trajo y medir si funciona |
-| Fecha y hora en que aceptaste esta política | Automático | Constancia de tu consentimiento |
 | Datos de la visita que recoge el Pixel, si lo aceptás (sección 7) | Solo con tu «sí» | Medir visitas y conversiones de los anuncios |
 
 No pedimos datos sensibles (salud, origen étnico, creencias, orientación sexual, datos biométricos). Por favor, no los escribas en el mensaje.
@@ -52,7 +51,7 @@ No te agregamos a boletines ni envíos masivos sin pedirte un consentimiento apa
 
 ## 5. Tu consentimiento
 
-Antes de enviar el formulario marcás una casilla y guardamos la fecha y hora. Los datos obligatorios son necesarios para poder responderte. Si no los das, no podemos atender tu consulta. El mensaje opcional puede ir vacío.
+Antes de enviar el formulario marcás una casilla. Sin esa casilla el formulario no se envía. Los datos obligatorios son necesarios para poder responderte. Si no los das, no podemos atender tu consulta. El mensaje opcional puede ir vacío.
 
 La medición con el Pixel es un consentimiento aparte, que das o rechazás en el aviso de la página. Rechazarlo no afecta el formulario.
 
@@ -76,9 +75,9 @@ Nunca vendemos ni alquilamos tus datos. Entregamos datos a una autoridad solo cu
 
 ## 7. Cookies y el Pixel de Meta
 
-- **Siempre:** guardamos en tu navegador solo preferencias de la página, como el modo oscuro. No sirven para rastrearte.
+- **Siempre:** tu navegador guarda dos datos de esta página: el origen del anuncio que te trajo (los datos `utm_*` del enlace, solo mientras tengas la pestaña abierta) y tu elección en el aviso de medición. No sirven para rastrearte.
 - **Solo si aceptás:** el **Pixel de Meta** guarda cookies y lee datos del navegador para medir visitas y avisar a Meta de dos acciones: «Lead» (enviaste el formulario) y «Schedule» (tocaste el botón para agendar). Con eso Meta nos dice si un anuncio funcionó y puede usar la visita para sus propios fines de anuncios.
-- **Cómo rechazarlo:** en el aviso de la página tocá «Rechazar». Si ya aceptaste y cambiás de idea, borrá las cookies del sitio y volvé a elegir. Además podés controlar los anuncios que ves en tu cuenta de [Instagram o Facebook](https://www.facebook.com/privacy/policies/cookies/).
+- **Cómo rechazarlo:** en el aviso de la página tocá «Rechazar». Si ya aceptaste y cambiás de idea, borrá las cookies y los datos del sitio en tu navegador y volvé a elegir. Además podés controlar los anuncios que ves en tu cuenta de [Instagram o Facebook](https://www.facebook.com/privacy/policies/cookies/).
 - Mientras no aceptes, el Pixel no se carga y Meta no recibe nada de tu visita.
 
 ## 8. Cuánto tiempo guardamos tus datos
@@ -86,7 +85,6 @@ Nunca vendemos ni alquilamos tus datos. Entregamos datos a una autoridad solo cu
 | Datos | Plazo |
 |---|---|
 | Datos del formulario en el CRM | Mientras haya una conversación o interés de seguimiento. Si pasan **3 años sin ninguna interacción**, se eliminan o se anonimizan (mismo plazo de las políticas de Agenda y de redes, D-030). |
-| Constancia de tu consentimiento | El plazo legal de prescripción que corresponda |
 | Datos del Pixel en Meta | Los define Meta |
 | Registros técnicos de Vercel, Supabase y Resend | Los plazos técnicos de cada proveedor |
 
