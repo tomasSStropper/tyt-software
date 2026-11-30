@@ -233,6 +233,10 @@
   color: var(--color-red-ink);
   opacity: 1;
 }
+.hero-d__short,
+.hero-d__sheet-head {
+  display: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-d__panel,
   .hero-d__sign::before,
@@ -265,5 +269,119 @@
   }
   .hero-d__kind {
     font-size: 0.66rem;
+  }
+}
+
+/* Celular: los ejemplos van como etiquetas en dos columnas y cada uno se
+   abre como una hoja dentro del propio hero. Así el hero cabe en una
+   pantalla y nunca crece hacia la galería. */
+@media (max-width: 899px) {
+  .hero {
+    padding-top: 4.6rem;
+  }
+  .hero__layout {
+    gap: 1.1rem;
+  }
+  .hero__lead {
+    font-size: 0.94rem;
+    line-height: 1.42;
+  }
+  .hero__actions {
+    margin-top: 1.1rem;
+  }
+  .hero-d__screen {
+    position: static;
+    padding: 0.85rem 0.85rem 0.9rem;
+  }
+  .hero-d__cross,
+  .hero-d__hint,
+  .hero-d__name,
+  .hero-d__kind {
+    display: none;
+  }
+  .hero-d__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+    margin-top: 0.55rem;
+  }
+  .hero-d__item {
+    border-top: 0;
+  }
+  .hero-d__item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .hero-d__toggle {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0.4rem 0.6rem;
+    border: 1px dashed #4a4845;
+  }
+  .hero-d__short {
+    display: block;
+    font-size: 0.7rem;
+    line-height: 1.2;
+  }
+  .hero-d__item[data-open="true"] .hero-d__toggle {
+    border-style: solid;
+    border-color: var(--color-red);
+  }
+  .hero-d__panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    display: block;
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1rem 1rem 0.4rem;
+    border: 1px solid #2c2c2c;
+    border-top: 2px solid var(--color-red);
+    background: #0c0c0c;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.28s var(--ease-out-soft),
+      transform 0.28s var(--ease-out-soft),
+      visibility 0s linear 0.28s;
+  }
+  .hero-d__item[data-open="true"] .hero-d__panel {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .hero-d__inner {
+    overflow: visible;
+  }
+  .hero-d__sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin-bottom: 0.5rem;
+  }
+  .hero-d__sheet-title {
+    font-size: 0.8rem;
+    line-height: 1.25;
+    color: #fff;
+  }
+  .hero-d__panel .hero-d__close {
+    margin-top: 0;
+    flex-shrink: 0;
+    font-size: 0.72rem;
+  }
+  .hero__layout:has(.hero-d__item[data-open="true"]) .hero__actions,
+  .hero__layout:has(.hero-d__item[data-open="true"]) .hero__note {
+    visibility: hidden;
+  }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .hero-d__panel {
+    transition: none;
   }
 }
