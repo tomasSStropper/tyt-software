@@ -33,6 +33,12 @@
   Referrer-Policy: no-referrer
   Cache-Control: no-store
 
+/muestra/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store
+
 /favicon.png
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
