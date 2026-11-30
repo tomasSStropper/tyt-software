@@ -6,7 +6,7 @@
 > - TyT conecta a su sistema de clientes, TyT Heart, solo sus propias cuentas de TikTok, Instagram y WhatsApp.
 > - Si le escribís a TyT por WhatsApp, guardamos tu mensaje para responderte.
 > - Si comentás una palabra clave en Instagram o nos escribís por mensaje directo, guardamos tu usuario, tu comentario y la conversación para responderte.
-> - Un asistente de inteligencia artificial prepara la respuesta, pero **una persona la revisa y la aprueba antes de enviarla**.
+> - El primer mensaje de Instagram por palabra clave sale de forma automática, con un texto fijo que escribió TyT. En lo demás, un asistente de inteligencia artificial prepara la respuesta y **una persona la revisa y la aprueba antes de enviarla**.
 > - No vendemos tus datos ni los usamos para publicidad de terceros.
 > - Podés ver, corregir o borrar tus datos escribiendo a tomas@tytsoftware.com.
 
@@ -59,14 +59,14 @@ Cuando comentás una palabra clave o nos escribís por mensaje directo, guardamo
 
 Con esos datos queda un contacto tuyo en TyT Heart. No te escribimos por otros canales: solo por la conversación que abriste en Instagram.
 
-**Quién contesta:** el primer mensaje sale de forma automática y se presenta como «asistente de TyT». Las respuestas siguientes las revisa una persona de TyT.
+**Quién contesta:** el primer mensaje sale de forma automática, con un texto fijo que escribió TyT, y se presenta como «asistente de TyT». Las respuestas siguientes las revisa una persona de TyT.
 
 No pedimos datos sensibles. Por favor, no los pongás en tus mensajes.
 
 ## 4. Para qué los usamos
 
 1. **Publicar el contenido de TyT** en sus propias cuentas, después de que una persona lo apruebe.
-2. **Responderte** cuando nos escribís. Un asistente de inteligencia artificial redacta un borrador; **una persona de TyT lo revisa y decide si lo envía**.
+2. **Responderte** cuando nos escribís. Un asistente de inteligencia artificial redacta un borrador; **una persona de TyT lo revisa y decide si lo envía**. La excepción es el primer mensaje de Instagram por palabra clave, que sale de forma automática con un texto fijo escrito por TyT.
 3. **Registrarte como contacto** en TyT Heart, para darle seguimiento a tu consulta.
 4. **Cumplir la ley** y defendernos ante reclamos.
 
@@ -76,7 +76,7 @@ Seguimos las reglas de WhatsApp: solo te escribimos primero si nos diste permiso
 
 Aparte de este sistema, una persona de TyT puede escribirle desde su celular a un negocio que publica su WhatsApp como contacto para clientes, para ofrecerle nuestros servicios. Si nos decís «no», no insistimos.
 
-**Decisiones automatizadas:** ninguna. El asistente solo prepara borradores; una persona decide.
+**Decisiones automatizadas:** ninguna. El primer mensaje de Instagram por palabra clave es un texto fijo que sale solo, sin decidir nada sobre vos. En lo demás, el asistente solo prepara borradores y una persona decide.
 
 ## 5. Quién tiene acceso
 
