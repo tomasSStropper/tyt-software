@@ -176,15 +176,6 @@ export function Home() {
       ),
     },
     {
-      id: 'arenadesk' as const,
-      copy: h.arenadesk,
-      action: (
-        <Link className="tlink" to="/arenadesk">
-          {h.arenadesk.link}
-        </Link>
-      ),
-    },
-    {
       id: 'process' as const,
       copy: h.process,
       action: (
@@ -222,7 +213,7 @@ export function Home() {
         </section>
 
         {blocks.map((b) => (
-          <div className="static-section" key={b.id} id={b.id === 'services' ? 'servicios' : b.id === 'process' ? 'proceso' : b.id}>
+          <div className="static-section" key={b.id} id={b.id === 'services' ? 'servicios' : 'proceso'}>
             <TextBlock title={b.copy.title} action={b.action}>
               <p>{b.copy.lead}</p>
               <p className="tblock__soft">{b.copy.body}</p>
@@ -280,11 +271,11 @@ export function Home() {
           ))}
         </div>
 
-        {blocks.map((b, i) => (
+        {blocks.map((b) => (
           <TextBlock
             key={b.id}
             title={b.copy.title}
-            className={`tblock--abs ${i === 1 ? 'tblock--right' : ''}`}
+            className="tblock--abs"
             style={{ top: `calc(var(--u) * ${TL.blocks[b.id]})` }}
             action={b.action}
           >
