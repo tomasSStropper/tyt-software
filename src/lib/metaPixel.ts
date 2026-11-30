@@ -8,10 +8,41 @@ declare global {
 }
 
 export type MetaEvent = 'Lead' | 'Schedule' | 'Contact'
+export type Consent = 'si' | 'no' | null
+
+const CONSENT_KEY = 'tyt:medicion'
+
+export function pixelConfigured(): boolean {
+  const id = import.meta.env.VITE_META_PIXEL_ID as string | undefined
+  return Boolean(id && /^\d{6,20}$/.test(id))
+}
+
+export function readConsent(): Consent {
+  try {
+    const value = localStorage.getItem(CONSENT_KEY)
+    return value === 'si' || value === 'no' ? value : null
+  } catch {
+    return null
+  }
+}
+
+export function saveConsent(value: 'si' | 'no'): void {
+  try {
+    localStorage.setItem(CONSENT_KEY, value)
+  } catch {
+    return
+  }
+}
 
 /**
  * Pixel de Meta, apagado. Solo carga si existe VITE_META_PIXEL_ID en el
- * entorno de Vercel; el identificador nunca va en el código.
+ * entorno de Vercel y la persona tocó «Aceptar» en el aviso de medición.
+ * El identificador nunca va en el código.
+ *
+ * Sin coincidencia avanzada: init no lleva correo ni teléfono y ningún
+ * evento lleva parámetros. autoConfig apagado para que el Pixel no lea
+ * botones ni formularios por su cuenta. La coincidencia avanzada automática
+ * también se apaga en el administrador de eventos de Meta.
  *
  * Para encenderlo hace falta además abrir la política de seguridad en
  * vercel.json y public/_headers (script-src y connect-src a
@@ -20,7 +51,7 @@ export type MetaEvent = 'Lead' | 'Schedule' | 'Contact'
  */
 export function loadMetaPixel(): void {
   const id = import.meta.env.VITE_META_PIXEL_ID as string | undefined
-  if (!id || !/^\d{6,20}$/.test(id) || window.fbq) return
+  if (!id || !pixelConfigured() || readConsent() !== 'si' || window.fbq) return
 
   const fbq: Fbq = (...args: unknown[]) => {
     if (fbq.callMethod) fbq.callMethod(...args)
@@ -37,6 +68,7 @@ export function loadMetaPixel(): void {
   script.src = 'https://connect.facebook.net/en_US/fbevents.js'
   document.head.appendChild(script)
 
+  fbq('set', 'autoConfig', false, id)
   fbq('init', id)
   fbq('track', 'PageView')
 }

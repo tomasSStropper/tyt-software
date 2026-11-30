@@ -2,11 +2,12 @@ import { useEffect, useId, useRef, useState, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check, Minus, Plus } from 'lucide-react'
 import { CONTACT } from '../i18n/dictionary'
-import { loadMetaPixel, trackMeta } from '../lib/metaPixel'
+import { loadMetaPixel, pixelConfigured, readConsent, saveConsent, trackMeta, type Consent } from '../lib/metaPixel'
 import { usePageMeta } from '../lib/usePageMeta'
 import { Reveal } from '../components/Reveal'
 import { ChatDemo } from '../components/sistema/ChatDemo'
 import { LeadForm } from '../components/sistema/LeadForm'
+import { MeasureConsent } from '../components/sistema/MeasureConsent'
 import copy from '../content/sistema.json'
 
 /**
@@ -75,7 +76,15 @@ function Faq({ q, a }: { q: string; a: string }) {
 }
 
 /** Barra fija en el celular: aparece al dejar atrás el botón principal y se va al llegar al cierre. */
-function StickyCta({ heroRef, endRef }: { heroRef: RefObject<HTMLElement | null>; endRef: RefObject<HTMLElement | null> }) {
+function StickyCta({
+  heroRef,
+  endRef,
+  blocked,
+}: {
+  heroRef: RefObject<HTMLElement | null>
+  endRef: RefObject<HTMLElement | null>
+  blocked: boolean
+}) {
   const [pastHero, setPastHero] = useState(false)
   const [atEnd, setAtEnd] = useState(false)
 
@@ -93,7 +102,7 @@ function StickyCta({ heroRef, endRef }: { heroRef: RefObject<HTMLElement | null>
     }
   }, [heroRef, endRef])
 
-  const show = pastHero && !atEnd
+  const show = pastHero && !atEnd && !blocked
   return (
     <div
       className={`fixed inset-x-0 bottom-0 z-50 border-t border-line bg-paper/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 ease-out-soft md:hidden ${
@@ -111,9 +120,17 @@ export function SystemPage() {
   const heroCta = useRef<HTMLDivElement>(null)
   const end = useRef<HTMLElement>(null)
 
+  const [consent, setConsent] = useState<Consent>(() => readConsent())
+  const askConsent = pixelConfigured() && consent === null
+
   useEffect(() => {
-    loadMetaPixel()
-  }, [])
+    if (consent === 'si') loadMetaPixel()
+  }, [consent])
+
+  function choose(value: 'si' | 'no') {
+    saveConsent(value)
+    setConsent(value)
+  }
 
   return (
     <div lang="es" className="min-h-screen bg-paper text-ink">
@@ -338,11 +355,11 @@ export function SystemPage() {
         </section>
       </main>
 
-      <footer className="border-t border-line pb-24 md:pb-0">
+      <footer className={`border-t border-line ${askConsent ? 'pb-56 md:pb-28' : 'pb-24 md:pb-0'}`}>
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-mist sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>© {new Date().getFullYear()} TyT Software &amp; Solutions · San Vito, Costa Rica</p>
           <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link to="/privacidad-agenda" className="underline-offset-4 hover:text-ink hover:underline">
+            <Link to="/privacidad" className="underline-offset-4 hover:text-ink hover:underline">
               Privacidad
             </Link>
             <Link to="/condiciones-agenda" className="underline-offset-4 hover:text-ink hover:underline">
@@ -355,7 +372,8 @@ export function SystemPage() {
         </div>
       </footer>
 
-      <StickyCta heroRef={heroCta} endRef={end} />
+      <StickyCta heroRef={heroCta} endRef={end} blocked={askConsent} />
+      {askConsent && <MeasureConsent onChoose={choose} />}
     </div>
   )
 }

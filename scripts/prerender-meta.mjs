@@ -134,7 +134,7 @@ ${S.prices.map((p) => `          <li>${esc(p.name)}: ${esc(p.price)}. ${esc(p.de
 ${S.faq.map((f) => `          <dt>${esc(f.q)}</dt>\n          <dd>${esc(f.a)}</dd>`).join('\n')}
         </dl>
 
-        <p><a href="/privacidad-agenda">Privacidad</a> · <a href="/condiciones-agenda">Condiciones</a></p>
+        <p><a href="/privacidad">Privacidad</a> · <a href="/condiciones-agenda">Condiciones</a></p>
       `,
 }
 
@@ -173,6 +173,14 @@ const ROUTES = [
       'Condiciones de uso de TyT en redes sociales: cómo TyT publica en sus cuentas y responde a quien le escribe.',
   },
 ]
+
+// Borrador sin validar: fuera de los buscadores y del sitemap.
+ROUTES.push({
+  path: '/privacidad',
+  title: 'Política de Privacidad del sitio de TyT | TyT',
+  description: 'Borrador pendiente de validación legal.',
+  noindex: true,
+})
 
 const NOT_FOUND = {
   title: 'Página no encontrada | TyT',

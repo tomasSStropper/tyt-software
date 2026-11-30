@@ -125,7 +125,13 @@ export function LeadForm() {
 
       <label htmlFor="lp-consent" className="mt-6 flex items-start gap-3 text-sm text-ink-soft">
         <input id="lp-consent" name="consent" type="checkbox" required className="mt-0.5 h-5 w-5 shrink-0 accent-red" />
-        <span>Acepto la política de privacidad y que TyT use mis datos para responderme.</span>
+        <span>
+          Acepto la{' '}
+          <Link to="/privacidad" className="text-ink underline underline-offset-2 hover:text-red-ink">
+            política de privacidad
+          </Link>{' '}
+          y que TyT use mis datos para responderme.
+        </span>
       </label>
 
       <button
@@ -139,7 +145,7 @@ export function LeadForm() {
       <p className="mt-4 text-xs leading-relaxed text-mist">
         Usamos tus datos para responderte y darle seguimiento a tu consulta. Quedan en el sistema de TyT y podés pedir
         que los borremos cuando quieras.{' '}
-        <Link to="/privacidad-agenda" className="underline underline-offset-2 hover:text-ink">
+        <Link to="/privacidad" className="underline underline-offset-2 hover:text-ink">
           Política de privacidad
         </Link>
       </p>
