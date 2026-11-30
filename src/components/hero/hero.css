@@ -1,0 +1,291 @@
+/* ── Hero de la portada ─────────────────────────────────────
+   Capa de DOM opaca sobre el primer alto de pantalla. El mensaje se pinta
+   sin esperar al motor 3D, que arranca detrás y aparece al bajar. */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 5.2rem max(1.1rem, env(safe-area-inset-right)) 1.6rem max(1.1rem, env(safe-area-inset-left));
+  overflow: hidden;
+  background: #050505;
+  color: #ecebe7;
+  border-bottom: 1px dashed #343230;
+}
+.hero--scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--u);
+  min-height: 0;
+}
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(120% 90% at 70% 30%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(120% 90% at 70% 30%, #000 20%, transparent 75%);
+  pointer-events: none;
+}
+.hero__layout {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  margin-top: auto;
+}
+.hero__copy {
+  display: grid;
+  justify-items: start;
+}
+.hero__kicker {
+  color: var(--color-red-ink);
+}
+.hero__title {
+  margin-top: 0.7rem;
+  max-width: 13ch;
+  font-size: clamp(2rem, min(9.4vw, 7.2vh), 4.6rem);
+  color: #fff;
+}
+.hero__lead {
+  margin-top: 0.9rem;
+  max-width: 34rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--color-ink-soft);
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.6rem;
+  margin-top: 1.3rem;
+}
+.hero__actions .tlink {
+  margin-top: 0;
+  font-size: 0.86rem;
+}
+.hero__note {
+  margin-top: 0.75rem;
+  font-size: 0.7rem;
+  color: var(--color-mist);
+}
+
+/* Selector de rubro y lo que construiríamos */
+.hero-c__tool {
+  display: grid;
+  gap: 0.9rem;
+}
+.hero-c__pick {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.hero-c__pick legend {
+  margin-bottom: 0.55rem;
+  color: var(--color-mist);
+}
+.hero-c__chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+.hero-c__chip {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.hero-c__chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.hero-c__chip span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.35rem 0.3rem;
+  border: 1px dashed #4a4845;
+  font-size: 0.7rem;
+  line-height: 1.15;
+  text-align: center;
+  color: #dedede;
+  transition: background 0.15s steps(2), border-color 0.15s steps(2), color 0.15s steps(2);
+}
+.hero-c__chip:hover span {
+  border-color: #8a8884;
+}
+.hero-c__chip input:checked + span {
+  border-style: solid;
+  border-color: var(--color-red);
+  background: var(--color-red);
+  color: #fff;
+}
+.hero-c__chip input:focus-visible + span {
+  outline: 2px solid var(--color-red-bright);
+  outline-offset: 2px;
+}
+.hero-c__panel {
+  position: relative;
+  padding: 0.9rem 1rem 0.85rem;
+  border: 1px solid #2c2c2c;
+  background: rgb(14 14 14 / 0.85);
+}
+.hero-c__cross {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  color: var(--color-red-ink);
+}
+.hero-c__cross::before,
+.hero-c__cross::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+.hero-c__cross::before {
+  left: 0;
+  right: 0;
+  top: 7px;
+  height: 1px;
+}
+.hero-c__cross::after {
+  top: 0;
+  bottom: 0;
+  left: 7px;
+  width: 1px;
+}
+.hero-c__cross--tl {
+  top: -8px;
+  left: -8px;
+}
+.hero-c__cross--br {
+  right: -8px;
+  bottom: -8px;
+}
+.hero-c__swap {
+  animation: hero-c-swap 0.35s steps(4) both;
+}
+@keyframes hero-c-swap {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-c__heading {
+  font-size: 0.74rem;
+  color: var(--color-red-ink);
+}
+.hero-c__items {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.55rem;
+  font-size: 0.92rem;
+  line-height: 1.3;
+  color: #ecebe7;
+}
+.hero-c__items li {
+  display: flex;
+  gap: 0.55rem;
+}
+.hero-c__items li::before {
+  content: ">" / "";
+  font-family: var(--font-mono);
+  font-weight: 900;
+  color: var(--color-red-ink);
+}
+.hero-c__example {
+  margin-top: 0.7rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed #343230;
+  font-size: 0.74rem;
+  color: var(--color-mist);
+}
+.hero-c__mobile {
+  margin-top: 0.2rem;
+}
+.hero-c__desk {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-c__swap {
+    animation: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .hero__title {
+    max-width: none;
+    font-size: clamp(1.8rem, min(8.6vw, 6.2vh), 3rem);
+  }
+  .hero__lead {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    padding: 6rem max(2.2rem, env(safe-area-inset-right)) 3rem max(2.2rem, env(safe-area-inset-left));
+  }
+  .hero__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 4rem;
+    max-width: 78rem;
+    width: 100%;
+    margin: auto;
+  }
+  .hero__lead {
+    font-size: 1.12rem;
+  }
+  .hero-c__desk {
+    display: flex;
+  }
+  p.hero-c__desk {
+    display: block;
+  }
+  .hero-c__mobile {
+    display: none;
+  }
+  .hero-c__chip span {
+    font-size: 0.78rem;
+  }
+  .hero-c__panel {
+    padding: 1.3rem 1.4rem 1.2rem;
+  }
+  .hero-c__heading {
+    font-size: 0.84rem;
+  }
+  .hero-c__items {
+    gap: 0.45rem;
+    font-size: 1.02rem;
+  }
+}
+
+/* Celulares bajitos: se quita lo secundario para que el selector quepa */
+@media (max-height: 700px) and (max-width: 899px) {
+  .hero__kicker,
+  .hero-c__example {
+    display: none;
+  }
+  .hero__title {
+    margin-top: 0;
+  }
+  .hero__layout,
+  .hero-c__tool {
+    gap: 0.7rem;
+  }
+  .hero-c__items {
+    font-size: 0.86rem;
+  }
+}
