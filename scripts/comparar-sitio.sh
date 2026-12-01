@@ -5,7 +5,7 @@ if [ -z "$A" ] || [ -z "$B" ]; then echo "Uso: $0 https://www.tytsoftware.com ht
 W=$(mktemp -d)
 trap 'rm -rf "$W"' EXIT
 
-paths="/ /index.html /arenadesk /arenadesk/ /sitios-web-turismo /sitios-web-inmobiliarias /privacidad-agenda /condiciones-agenda /privacidad-redes /condiciones-redes /diagnostico/abc /propuesta/abc /nada /nada/x /404.html /robots.txt /sitemap.xml /manifest.webmanifest /favicon.png /apple-touch-icon.png /icon-192.png /icon-512.png /icon-512-maskable.png /og.jpg /og-azul.jpg"
+paths="/ /index.html /arenadesk /arenadesk/ /sitios-web-turismo /sitios-web-inmobiliarias /privacidad-agenda /condiciones-agenda /privacidad-redes /condiciones-redes /diagnostico/abc /propuesta/abc /baja/abc /nada /nada/x /404.html /robots.txt /sitemap.xml /manifest.webmanifest /favicon.png /apple-touch-icon.png /icon-192.png /icon-512.png /icon-512-maskable.png /og.jpg /og-azul.jpg"
 
 curl -s -m 30 -o "$W/home" "$A/"
 assets=$(grep -oE '/assets/[A-Za-z0-9_.-]+\.(js|css)' "$W/home" | grep -v '/assets/index-.*\.js' | sort -u)
