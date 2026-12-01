@@ -3,7 +3,6 @@ export type PreviewFamily = 'hospedaje' | 'tours' | 'comida' | 'comercio'
 export interface SitePreview {
   business_name: string
   family: PreviewFamily
-  category: string | null
   zone: string | null
   agenda_url: string
 }

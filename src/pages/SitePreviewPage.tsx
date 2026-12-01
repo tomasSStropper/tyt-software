@@ -14,12 +14,8 @@ const NEUTRAL = '#f8fafc'
 const DISPLAY_SERIF = 'ui-serif, Georgia, Cambria, "Times New Roman", serif'
 const DISPLAY_SANS = 'var(--font-display)'
 
-function capitalize(text: string): string {
-  return text.charAt(0).toLocaleUpperCase('es') + text.slice(1)
-}
-
 function kicker(data: SitePreview, content: PreviewContent): string {
-  const what = capitalize(data.category?.trim() || content.label)
+  const what = content.label
   const zone = data.zone?.trim()
   return zone ? `${what} en ${zone}` : what
 }
