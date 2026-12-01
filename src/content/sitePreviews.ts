@@ -80,7 +80,7 @@ export const PREVIEW_TEXT = {
   honest:
     'De tu negocio, esta página solo usa el nombre, el rubro y la zona. Todo lo marcado como ejemplo se cambia por tu información.',
   privacy:
-    'Esta muestra es privada: solo la ve quien tiene el enlace y no aparece en buscadores. Si preferís que la borremos, respondé el mensaje donde te llegó y listo.',
+    'Esta muestra es privada: solo la ve quien tiene el enlace y no aparece en buscadores. Si preferís que la borremos, respondé ese mensaje de WhatsApp y la borramos.',
   loading: 'Cargando la muestra…',
   missingTitle: 'Esta muestra no está disponible',
   missingText: 'Puede que el enlace esté incompleto o que ya la hayamos borrado.',
@@ -129,7 +129,7 @@ export const PREVIEWS: Record<PreviewFamily, PreviewContent> = {
         id: 'incluye',
         nav: 'Qué incluye',
         title: 'Lo que incluye tu estadía',
-        slot: 'Acá va lo que ofrece tu lugar. Dejamos solo lo que tenés de verdad.',
+        slot: 'Ejemplos de lo que puede incluir una estadía. Cambialos por lo tuyo.',
         chips: [
           { icon: Wifi, label: 'Wifi' },
           { icon: CircleParking, label: 'Parqueo' },
@@ -213,7 +213,7 @@ export const PREVIEWS: Record<PreviewFamily, PreviewContent> = {
         id: 'reservar',
         nav: 'Cómo reservar',
         title: 'Cómo reservar',
-        slot: 'Así reservaría una persona en tu sitio. Lo ajustamos a como trabajás.',
+        slot: 'Así reservaría una persona en tu sitio. Lo ajustamos a cómo trabajás.',
         steps: [
           'Elegís el tour que te gusta.',
           'Tocás el botón y se abre WhatsApp con el tour ya escrito.',
@@ -225,7 +225,7 @@ export const PREVIEWS: Record<PreviewFamily, PreviewContent> = {
         id: 'llevar',
         nav: 'Qué llevar',
         title: 'Qué llevar',
-        slot: 'Acá va lo que tus clientes tienen que llevar. Dejamos solo lo que aplica.',
+        slot: 'Ejemplos de lo que puede llevar quien hace un tour. Cambialos por lo tuyo.',
         chips: [
           { icon: Footprints, label: 'Zapatos cerrados' },
           { icon: Droplets, label: 'Agua' },
@@ -312,7 +312,7 @@ export const PREVIEWS: Record<PreviewFamily, PreviewContent> = {
         id: 'pedidos',
         nav: 'Cómo pedir',
         title: 'Cómo pedir',
-        slot: 'Acá va cómo recibís pedidos. Dejamos solo las formas que usás.',
+        slot: 'Ejemplos de cómo puede pedir un cliente. Cambialos por los tuyos.',
         chips: [
           { icon: Utensils, label: 'En el local' },
           { icon: ShoppingBag, label: 'Para llevar' },
@@ -399,7 +399,7 @@ export const PREVIEWS: Record<PreviewFamily, PreviewContent> = {
         id: 'cotizar',
         nav: 'Cómo cotizar',
         title: 'Cómo pedir o cotizar',
-        slot: 'Así consultaría una persona en tu sitio. Lo ajustamos a como trabajás.',
+        slot: 'Así consultaría una persona en tu sitio. Lo ajustamos a cómo trabajás.',
         steps: [
           'Elegís lo que necesitás.',
           'Tocás el botón y se abre WhatsApp con tu consulta ya escrita.',
@@ -411,7 +411,7 @@ export const PREVIEWS: Record<PreviewFamily, PreviewContent> = {
         id: 'pagos',
         nav: 'Formas de pago',
         title: 'Formas de pago',
-        slot: 'Acá van las formas de pago que aceptás. Dejamos solo esas.',
+        slot: 'Ejemplos de formas de pago. Cambialas por las que aceptes.',
         chips: [
           { icon: Banknote, label: 'Efectivo' },
           { icon: CreditCard, label: 'Tarjeta' },

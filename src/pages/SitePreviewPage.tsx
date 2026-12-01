@@ -63,7 +63,7 @@ function Strip({ name }: { name: string }) {
       className="sticky top-0 z-50 border-b-2 border-red bg-paper pt-[env(safe-area-inset-top)] text-ink"
     >
       <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2.5 sm:px-8">
-        <img src="/icon-192.png" alt="" width="28" height="28" className="h-7 w-7 shrink-0 rounded-md" />
+        <img src="/icon-192.png" alt="" width="28" height="28" className="h-7 w-7 shrink-0" />
         <p className="min-w-0 text-[0.8125rem] leading-snug font-medium break-words">{T.strip(name)}</p>
       </div>
     </aside>
@@ -647,7 +647,7 @@ export function SitePreviewPage() {
         className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
       >
         {hint && (
-          <p className="max-w-md rounded-xl border border-red bg-paper px-4 py-3 text-sm leading-snug text-ink shadow-2xl">
+          <p className="max-w-md border border-red bg-paper px-4 py-3 text-sm leading-snug text-ink">
             {hint}
           </p>
         )}
