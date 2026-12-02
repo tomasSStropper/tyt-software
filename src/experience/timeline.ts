@@ -59,7 +59,6 @@ export const ANCHORS = {
   inicio: 0,
   proyectos: TL.first,
   servicios: TL.blocks.services - 0.38,
-  arenadesk: TL.blocks.arenadesk - 0.38,
   proceso: TL.blocks.process - 0.38,
   contacto: TL.contact,
 } as const

@@ -473,7 +473,6 @@ export function makeFloorCanvas(): HTMLCanvasElement {
     'escuchar. diagnosticar.',
     'construir. automatizar.',
     'acompañar.',
-    'arenadesk v2.4 online',
     'respuesta < 24 hrs',
     'hecho en costa rica',
     'throttled to 60 fps',

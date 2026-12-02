@@ -7,7 +7,6 @@ import { Sheet } from './Sheet'
 const SECTIONS = [
   { hash: 'proyectos', key: 'projects' },
   { hash: 'servicios', key: 'services' },
-  { hash: 'arenadesk', key: 'arenadesk' },
   { hash: 'proceso', key: 'process' },
   { hash: 'contacto', key: 'contact' },
 ] as const
