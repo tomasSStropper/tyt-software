@@ -28,7 +28,7 @@ export interface Project {
   style: PosterStyle
   /** Sitio en producción; null = todavía no se publica */
   url: string | null
-  /** Ruta interna con más detalle (solo ArenaDesk) */
+  /** Ruta interna con más detalle */
   route?: string
   tag: Localized<string>
   info: Localized<string>
@@ -40,25 +40,6 @@ export interface Project {
 }
 
 export const PROJECTS: Project[] = [
-  {
-    id: 'arenadesk',
-    name: 'ArenaDesk',
-    style: 'dark',
-    url: null,
-    route: '/arenadesk',
-    tag: { es: 'Producto propio', en: 'Own product' },
-    info: {
-      es: 'Gestión white-label para gimnasios y academias deportivas, con IA integrada. Todo bajo la marca de la academia: miembros, pagos, asistencia y clases. En producción con academias reales.',
-      en: 'White-label management for gyms and sports academies, with built-in AI. Everything under the academy’s brand: members, payments, attendance and classes. In production with real academies.',
-    },
-    roles: {
-      es: ['Producto', 'Diseño', 'Desarrollo', 'IA'],
-      en: ['Product', 'Design', 'Development', 'AI'],
-    },
-    headline: { es: 'Tu academia manda.', en: 'Your academy calls the shots.' },
-    photos: ['/stock/arenadesk-1.webp', '/stock/arenadesk-2.webp', '/stock/arenadesk-3.webp'],
-    shots: [],
-  },
   {
     id: 'savia',
     name: 'Savia',
