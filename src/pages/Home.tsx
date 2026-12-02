@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
-import { Link } from 'react-router-dom'
 import { PROJECTS } from '../content/projects'
 import { ContactScreen } from '../components/crt/ContactScreen'
 import { FormSheet, ProcessSheet, ServicesSheet } from '../components/crt/InfoSheets'

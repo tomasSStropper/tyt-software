@@ -222,4 +222,15 @@ writeFileSync(
   }).replace('content="noindex, follow"', 'content="noindex, nofollow, noarchive"'),
 )
 
-console.log(`Metadatos por ruta: ${ROUTES.map((r) => r.path).join(', ')}, /diagnostico, /propuesta, /baja y 404.html`)
+mkdirSync(join(dist, 'muestra'), { recursive: true })
+writeFileSync(
+  join(dist, 'muestra', 'index.html'),
+  render(base, {
+    title: 'Muestra de tu sitio | TyT',
+    description: 'Muestra privada de TyT Software & Solutions.',
+    noindex: true,
+    body: '<p>Muestra privada de TyT Software &amp; Solutions. Activá JavaScript para verla.</p>',
+  }).replace('content="noindex, follow"', 'content="noindex, nofollow, noarchive"'),
+)
+
+console.log(`Metadatos por ruta: ${ROUTES.map((r) => r.path).join(', ')}, /diagnostico, /propuesta, /baja, /muestra y 404.html`)

@@ -59,6 +59,8 @@ hasta que se decida el cambio (ver «Propuesta Cloudflare» en la bóveda).
 | Maquetas de proyecto compuestas con Canvas 2D | `src/experience/posters.ts` |
 | Interfaz: nav, menú, fichas, formulario, contacto | `src/components/crt/` |
 | Tema (colores, tipografía dot-matrix, capas) | `src/index.css` |
+| Páginas privadas por enlace: diagnóstico, propuesta y muestra de sitio | `src/pages/DiagnosisPage.tsx`, `ProposalPage.tsx`, `SitePreviewPage.tsx` |
+| Textos y colores de la muestra de sitio, por familia | `src/content/sitePreviews.ts` |
 
 ### Cómo se sincroniza el scroll
 
