@@ -20,12 +20,6 @@ function kicker(data: SitePreview, content: PreviewContent): string {
   return zone ? `${what} en ${zone}` : what
 }
 
-function monogram(name: string): string {
-  const words = name.split(/\s+/).filter((word) => /^\p{L}/u.test(word))
-  const letters = words.slice(0, 2).map((word) => word.charAt(0).toLocaleUpperCase('es'))
-  return letters.join('') || '·'
-}
-
 function jump(id: string) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   document.getElementById(id)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
@@ -275,7 +269,7 @@ function SectionBody({ section, data, onHint }: { section: PreviewSection; data:
         {section.items.map((item) => (
           <li
             key={item}
-            className="flex w-[84%] shrink-0 snap-center flex-col rounded-2xl border border-(--mx-line) bg-(--mx-surface) p-3 shadow-[0_6px_20px_-12px_rgb(0_0_0/0.35)] sm:w-auto"
+            className="flex w-[84%] shrink-0 snap-center flex-col rounded-2xl border border-(--mx-line) bg-(--mx-surface) p-3 sm:w-auto"
           >
             <PhotoSlot label={T.photo} className="aspect-[4/3]" />
             <h3 className="mt-4 px-1 text-lg leading-snug font-bold text-balance text-(--mx-ink) [font-family:var(--mx-display)]">
@@ -389,11 +383,11 @@ function SectionBody({ section, data, onHint }: { section: PreviewSection; data:
             </g>
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-(--mx-accent) text-white shadow-lg">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-(--mx-accent) text-white">
               <MapPin className="h-5 w-5" aria-hidden="true" />
             </span>
             {zone && (
-              <span className="rounded-full bg-(--mx-surface) px-3 py-1 text-sm font-bold text-(--mx-ink) shadow">
+              <span className="rounded-full bg-(--mx-surface) px-3 py-1 text-sm font-bold text-(--mx-ink)">
                 {T.zone(zone)}
               </span>
             )}
@@ -449,8 +443,8 @@ function Sample({ data, content, onHint }: { data: SitePreview; content: Preview
       <header className="border-b border-(--mx-line) bg-(--mx-surface)">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-(--mx-accent) text-sm font-bold text-white">
-              {monogram(name)}
+            <span className="flex h-10 w-14 shrink-0 items-center justify-center rounded-lg border-2 border-dashed border-(--mx-line) text-xs font-semibold text-(--mx-soft)">
+              Logo
             </span>
             <span className="min-w-0 truncate text-[0.95rem] font-bold text-(--mx-ink)">{name}</span>
           </div>
@@ -469,7 +463,7 @@ function Sample({ data, content, onHint }: { data: SitePreview; content: Preview
         </div>
       </header>
 
-      <section className="relative overflow-hidden bg-linear-to-br from-(--mx-hero-from) to-(--mx-hero-to) text-white">
+      <section className="relative overflow-hidden bg-(--mx-hero-from) text-white">
         <div className="relative z-10 mx-auto max-w-5xl px-4 pt-10 pb-48 sm:px-8 sm:pt-16 sm:pb-52">
           <p className="text-[0.8rem] font-bold tracking-[0.14em] break-words text-white uppercase">{line}</p>
           <h1 className="mt-3 max-w-[18ch] text-[2.25rem] leading-[1.04] font-bold text-balance break-words [font-family:var(--mx-display)] sm:text-6xl">
@@ -522,6 +516,9 @@ function Sample({ data, content, onHint }: { data: SitePreview; content: Preview
           <div className="mt-5 max-w-md">
             <Slot text={T.footer} dark />
           </div>
+          <p className="mt-6 max-w-md rounded-2xl border border-white/40 p-4 text-sm leading-relaxed break-words text-white">
+            {T.notice(name)}
+          </p>
         </div>
       </footer>
     </div>

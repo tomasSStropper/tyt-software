@@ -59,7 +59,8 @@ export interface PreviewContent {
 }
 
 export const PREVIEW_TEXT = {
-  strip: (name: string) => `Muestra hecha por TyT para ${name}. Todavía no es un sitio publicado.`,
+  strip: (name: string) => `Demo de referencia hecha por TyT para ${name}. Es genérica: tu sitio final se diseña con vos.`,
+  notice: (name: string) => `Esto es una demo genérica de referencia, hecha por TyT para ${name}. No es el sitio del negocio ni el producto final. Sirve para que veás una idea: tu sitio real se diseña con vos.`,
   tag: 'Ejemplo',
   photo: 'Tu foto',
   ctaHint: 'Botón de ejemplo. En tu sitio abre tu WhatsApp con el mensaje ya escrito.',
@@ -411,7 +412,7 @@ export const PREVIEWS: Record<PreviewFamily, PreviewContent> = {
         id: 'pagos',
         nav: 'Formas de pago',
         title: 'Formas de pago',
-        slot: 'Ejemplos de formas de pago. Cambialas por las que aceptes.',
+        slot: 'Ejemplos de formas de pago. Cambialas por las que aceptés.',
         chips: [
           { icon: Banknote, label: 'Efectivo' },
           { icon: CreditCard, label: 'Tarjeta' },
