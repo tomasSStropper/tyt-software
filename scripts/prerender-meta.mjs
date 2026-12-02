@@ -211,6 +211,17 @@ writeFileSync(
   }).replace('content="noindex, follow"', 'content="noindex, nofollow, noarchive"'),
 )
 
+mkdirSync(join(dist, 'baja'), { recursive: true })
+writeFileSync(
+  join(dist, 'baja', 'index.html'),
+  render(base, {
+    title: 'No me escriban más | TyT',
+    description: 'Dejar de recibir correos de TyT Software & Solutions.',
+    noindex: true,
+    body: '<p>Dejar de recibir correos de TyT Software &amp; Solutions. Activá JavaScript para verlo.</p>',
+  }).replace('content="noindex, follow"', 'content="noindex, nofollow, noarchive"'),
+)
+
 mkdirSync(join(dist, 'muestra'), { recursive: true })
 writeFileSync(
   join(dist, 'muestra', 'index.html'),
@@ -222,4 +233,4 @@ writeFileSync(
   }).replace('content="noindex, follow"', 'content="noindex, nofollow, noarchive"'),
 )
 
-console.log(`Metadatos por ruta: ${ROUTES.map((r) => r.path).join(', ')}, /diagnostico, /propuesta, /muestra y 404.html`)
+console.log(`Metadatos por ruta: ${ROUTES.map((r) => r.path).join(', ')}, /diagnostico, /propuesta, /baja, /muestra y 404.html`)

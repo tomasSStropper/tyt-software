@@ -11,6 +11,7 @@
     { "source": "/condiciones-redes", "destination": "/condiciones-redes/index.html" },
     { "source": "/diagnostico/:token", "destination": "/diagnostico/index.html" },
     { "source": "/propuesta/:token", "destination": "/propuesta/index.html" },
+    { "source": "/baja/:token", "destination": "/baja/index.html" },
     { "source": "/muestra/:token", "destination": "/muestra/index.html" }
   ],
   "headers": [
@@ -41,6 +42,14 @@
     },
     {
       "source": "/propuesta/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
+      "source": "/baja/(.*)",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
         { "key": "Referrer-Policy", "value": "no-referrer" },

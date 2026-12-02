@@ -13,6 +13,7 @@ const NichePage = lazy(() => import('./pages/NichePage').then((m) => ({ default:
 const LegalPage = lazy(() => import('./pages/LegalPage').then((m) => ({ default: m.LegalPage })))
 const DiagnosisPage = lazy(() => import('./pages/DiagnosisPage').then((m) => ({ default: m.DiagnosisPage })))
 const ProposalPage = lazy(() => import('./pages/ProposalPage').then((m) => ({ default: m.ProposalPage })))
+const OptOutPage = lazy(() => import('./pages/OptOutPage').then((m) => ({ default: m.OptOutPage })))
 const SitePreviewPage = lazy(() => import('./pages/SitePreviewPage').then((m) => ({ default: m.SitePreviewPage })))
 const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })))
 
@@ -28,12 +29,18 @@ function Shell() {
   const { t } = useLang()
   const { pathname } = useLocation()
   const isHome = pathname === '/'
-  if (pathname.startsWith('/diagnostico/') || pathname.startsWith('/propuesta/') || pathname.startsWith('/muestra/')) {
+  if (
+    pathname.startsWith('/diagnostico/') ||
+    pathname.startsWith('/propuesta/') ||
+    pathname.startsWith('/baja/') ||
+    pathname.startsWith('/muestra/')
+  ) {
     return (
       <Suspense fallback={<div className="min-h-screen bg-slate-50" />}>
         <Routes>
           <Route path="/diagnostico/:token" element={<DiagnosisPage />} />
           <Route path="/propuesta/:token" element={<ProposalPage />} />
+          <Route path="/baja/:token" element={<OptOutPage />} />
           <Route path="/muestra/:token" element={<SitePreviewPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
