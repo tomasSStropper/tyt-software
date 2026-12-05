@@ -4,6 +4,9 @@
   "rewrites": [
     { "source": "/arenadesk", "destination": "/arenadesk/index.html" },
     { "source": "/sistema", "destination": "/sistema/index.html" },
+    { "source": "/lealtad", "destination": "/lealtad/index.html" },
+    { "source": "/precio", "destination": "/precio/index.html" },
+    { "source": "/horario", "destination": "/horario/index.html" },
     { "source": "/privacidad", "destination": "/privacidad/index.html" },
     { "source": "/sitios-web-turismo", "destination": "/sitios-web-turismo/index.html" },
     { "source": "/sitios-web-inmobiliarias", "destination": "/sitios-web-inmobiliarias/index.html" },

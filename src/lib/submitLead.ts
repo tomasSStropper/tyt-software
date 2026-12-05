@@ -1,5 +1,5 @@
 import { CONTACT } from '../i18n/dictionary'
-import { readOrigin } from './utm'
+import { readOrigin, type Origin } from './utm'
 
 export interface Lead {
   full_name: string
@@ -13,8 +13,9 @@ export type SubmitResult = { ok: true } | { ok: false; fallback: 'mailto' } | { 
 /**
  * Inserta el lead en public.leads vía la API REST de Supabase.
  * Sin variables de entorno degrada a mailto: — nunca claves en el código.
+ * `fallbackOrigin` se usa solo si la persona llegó sin utm_* en la dirección.
  */
-export async function submitLead(lead: Lead): Promise<SubmitResult> {
+export async function submitLead(lead: Lead, fallbackOrigin: Origin = {}): Promise<SubmitResult> {
   const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
   const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
 
@@ -45,7 +46,8 @@ export async function submitLead(lead: Lead): Promise<SubmitResult> {
 
   try {
     const base = { ...lead, source: 'web' }
-    const origin = readOrigin()
+    const remembered = readOrigin()
+    const origin = Object.keys(remembered).length > 0 ? remembered : fallbackOrigin
     let res = await send(Object.keys(origin).length > 0 ? { ...base, metadata: origin } : base)
     if (!res.ok && Object.keys(origin).length > 0) res = await send(base)
     if (!res.ok) return { ok: false, error: `HTTP ${res.status}` }

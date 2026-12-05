@@ -138,10 +138,34 @@ ${S.faq.map((f) => `          <dt>${esc(f.q)}</dt>\n          <dd>${esc(f.a)}</d
       `,
 }
 
+/**
+ * Páginas de los TikTok de TyT (D-083): sus textos salen de
+ * src/content/captacion.json, el mismo archivo que usa la página.
+ */
+const CAPTURE = JSON.parse(readFileSync(join(root, 'src', 'content', 'captacion.json'), 'utf8')).map((c) => ({
+  path: c.path,
+  title: c.metaTitle,
+  description: c.metaDescription,
+  body: `
+        <p>TyT Software &amp; Solutions · Costa Rica</p>
+        <h1>${esc(c.title)}</h1>
+        <p>${esc(c.sub)}</p>
+
+        <h2>${esc(c.pointsTitle)}</h2>
+        <ul>
+${c.points.map((p) => `          <li>${esc(p.name)}. ${esc(p.desc)}</li>`).join('\n')}
+        </ul>
+${c.fact ? `        <p>${esc(c.fact)} Fuente: ${esc(c.factSource)}.</p>\n` : ''}
+        <p>${esc(c.formTitle)} Activa JavaScript para dejarnos tus datos, o escríbenos a <a href="mailto:tomas@tytsoftware.com">tomas@tytsoftware.com</a>.</p>
+        <p><a href="/privacidad">Privacidad</a></p>
+      `,
+}))
+
 // Mismos textos (en español) que cada página le pasa a usePageMeta.
 const ROUTES = [
   ...NICHES,
   SYSTEM,
+  ...CAPTURE,
   {
     path: '/arenadesk',
     title: 'ArenaDesk — Software white-label para academias | TyT',

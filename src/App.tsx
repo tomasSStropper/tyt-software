@@ -6,6 +6,7 @@ import { CrtNav } from './components/crt/CrtNav'
 import { Footer } from './components/Footer'
 import { Home } from './pages/Home'
 import niches from './content/niches.json'
+import capturePages from './content/captacion.json'
 
 // Las subpáginas se cargan aparte: no pesan en la portada.
 const ArenaDeskPage = lazy(() => import('./pages/ArenaDeskPage').then((m) => ({ default: m.ArenaDeskPage })))
@@ -16,9 +17,11 @@ const ProposalPage = lazy(() => import('./pages/ProposalPage').then((m) => ({ de
 const OptOutPage = lazy(() => import('./pages/OptOutPage').then((m) => ({ default: m.OptOutPage })))
 const SitePreviewPage = lazy(() => import('./pages/SitePreviewPage').then((m) => ({ default: m.SitePreviewPage })))
 const SystemPage = lazy(() => import('./pages/SystemPage').then((m) => ({ default: m.SystemPage })))
+const CapturePage = lazy(() => import('./pages/CapturePage').then((m) => ({ default: m.CapturePage })))
 const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })))
 
 const PRODUCTION_HOSTS = ['www.tytsoftware.com', 'tytsoftware.com']
+const CAPTURE_PATHS = capturePages.map((p) => p.path)
 
 /** Rayas de interferencia sobre el DOM (el lienzo dibuja las suyas). */
 const DASHES = [
@@ -32,7 +35,15 @@ function Shell() {
   const { t } = useLang()
   const { pathname } = useLocation()
   const isHome = pathname === '/'
-  if (pathname.replace(/\/+$/, '') === '/sistema') {
+  const bare = pathname.replace(/\/+$/, '')
+  if (CAPTURE_PATHS.includes(bare)) {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-paper" />}>
+        <CapturePage path={bare} />
+      </Suspense>
+    )
+  }
+  if (bare === '/sistema') {
     return (
       <Suspense fallback={<div className="min-h-screen bg-paper" />}>
         <SystemPage />

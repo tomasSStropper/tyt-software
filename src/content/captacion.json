@@ -1,0 +1,85 @@
+[
+  {
+    "path": "/lealtad",
+    "metaTitle": "Un sistema de lealtad para tu negocio | TyT",
+    "metaDescription": "Registra a cada cliente, avisa a quien lleva tiempo sin volver y premia cada compra. Déjanos tus datos y TyT Software & Solutions te escribe en menos de un día hábil.",
+    "kicker": "Sistema de lealtad",
+    "title": "Tus clientes compran, se van, y no sabes si vuelven.",
+    "sub": "Te instalamos un sistema que recuerda a cada cliente y lo invita a volver. Déjanos tus datos y te contamos cómo se vería en tu negocio.",
+    "pointsTitle": "Qué hace el sistema",
+    "points": [
+      {
+        "name": "Registra a cada cliente",
+        "desc": "Nombre, contacto y cada compra en un solo lugar. Sabes quién viene y cada cuánto."
+      },
+      {
+        "name": "Avisa a quien no vuelve",
+        "desc": "Cuando alguien lleva tiempo sin aparecer, el sistema le manda un mensaje para invitarlo de nuevo."
+      },
+      {
+        "name": "Suma puntos o premios",
+        "desc": "Cada compra cuenta. Tú decides qué se gana y cuándo."
+      }
+    ],
+    "fact": "Un dato de referencia, no una promesa: en 2019, Starbucks informó que el 40 % de los pagos en sus tiendas propias de Estados Unidos se hacía con Starbucks Rewards, su programa de lealtad.",
+    "factSource": "Comunicado de Starbucks, 19 de marzo de 2019",
+    "formTitle": "¿Quieres uno para tu negocio?",
+    "wishPlaceholder": "Por ejemplo: que mis clientes ganen un café gratis cada diez compras",
+    "origin": "Llegó por la página /lealtad (TikTok Starbucks).",
+    "utm": { "utm_source": "tiktok", "utm_medium": "formulario", "utm_campaign": "tiktok-formularios", "utm_content": "lealtad" }
+  },
+  {
+    "path": "/precio",
+    "metaTitle": "Reservas y pedidos con el precio total desde el inicio | TyT",
+    "metaDescription": "Un sistema de reservas o pedidos que muestra el total antes de pedir datos y lo confirma por correo. Déjanos tus datos y TyT Software & Solutions te escribe en menos de un día hábil.",
+    "kicker": "Sistema de reservas y pedidos",
+    "title": "Tu cliente quiere saber cuánto paga antes de darte sus datos.",
+    "sub": "Te instalamos un sistema de reservas o pedidos que muestra el total desde el inicio y lo confirma por correo. Déjanos tus datos y te contamos cómo se vería en tu negocio.",
+    "pointsTitle": "Qué hace el sistema",
+    "points": [
+      {
+        "name": "Muestra el total primero",
+        "desc": "El precio completo, con todo incluido, antes de pedir nombre o correo."
+      },
+      {
+        "name": "Toma la reserva o el pedido",
+        "desc": "Tu cliente elige, ve el total y confirma sin tener que escribirte."
+      },
+      {
+        "name": "Confirma por correo",
+        "desc": "Le llega el resumen con el total. A ti te llega el aviso del pedido."
+      }
+    ],
+    "formTitle": "¿Quieres uno para tu negocio?",
+    "wishPlaceholder": "Por ejemplo: que reserven una mesa y vean el total antes de confirmar",
+    "origin": "Llegó por la página /precio (TikTok Airbnb).",
+    "utm": { "utm_source": "tiktok", "utm_medium": "formulario", "utm_campaign": "tiktok-formularios", "utm_content": "precio" }
+  },
+  {
+    "path": "/horario",
+    "metaTitle": "Tu negocio responde también fuera de horario | TyT",
+    "metaDescription": "Un sistema que responde al instante fuera de horario y le pasa lo importante a una persona. Déjanos tus datos y TyT Software & Solutions te escribe en menos de un día hábil.",
+    "kicker": "Respuesta fuera de horario",
+    "title": "Tu negocio cierra. Tus clientes siguen escribiendo.",
+    "sub": "Te instalamos un sistema que responde al instante, también fuera de horario, y le pasa lo importante a una persona. Déjanos tus datos y te contamos cómo se vería en tu negocio.",
+    "pointsTitle": "Qué hace el sistema",
+    "points": [
+      {
+        "name": "Responde al instante",
+        "desc": "Horario, precios, ubicación: lo que siempre preguntan, contestado a cualquier hora."
+      },
+      {
+        "name": "Pasa lo importante a una persona",
+        "desc": "Un pedido grande, una queja o una duda que el sistema no sabe te llegan a ti con todo el contexto."
+      },
+      {
+        "name": "Guarda cada conversación",
+        "desc": "Al abrir, ves qué se respondió y qué quedó pendiente."
+      }
+    ],
+    "formTitle": "¿Quieres uno para tu negocio?",
+    "wishPlaceholder": "Por ejemplo: que conteste horarios y precios de noche y me avise de los pedidos",
+    "origin": "Llegó por la página /horario (TikTok 7-Eleven).",
+    "utm": { "utm_source": "tiktok", "utm_medium": "formulario", "utm_campaign": "tiktok-formularios", "utm_content": "horario" }
+  }
+]
