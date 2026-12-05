@@ -1,6 +1,6 @@
 # Política de Privacidad del sitio de TyT
 
-**Versión 0.1 (borrador) · Última actualización:** (fecha de publicación)
+**Versión 1.0 · Última actualización:** 5 de diciembre de 2026
 
 > **En resumen**
 > - Si dejás tus datos en el formulario, los usamos para responderte y darle seguimiento a tu consulta.
@@ -19,7 +19,7 @@ Esta política se basa en la **Ley N.° 8968**, *Ley de Protección de la Person
 
 ## 2. A qué se aplica
 
-A los datos que nos dejás en **tytsoftware.com**, incluida la página `/sistema` y su formulario, y a la medición de visitas y conversiones de nuestros anuncios en Instagram y Facebook.
+A los datos que nos dejás en **tytsoftware.com**, incluidas las páginas `/sistema`, `/lealtad`, `/precio` y `/horario` y sus formularios, y a la medición de visitas y conversiones de nuestros anuncios en Instagram y Facebook.
 
 - Para pedir una reunión en TyT Agenda: [Política de TyT Agenda](https://www.tytsoftware.com/privacidad-agenda).
 - Para WhatsApp, TikTok e Instagram: [Política de TyT en redes](https://www.tytsoftware.com/privacidad-redes).

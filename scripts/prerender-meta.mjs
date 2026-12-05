@@ -198,12 +198,10 @@ const ROUTES = [
   },
 ]
 
-// Borrador sin validar: fuera de los buscadores y del sitemap.
 ROUTES.push({
   path: '/privacidad',
   title: 'Política de Privacidad del sitio de TyT | TyT',
-  description: 'Borrador pendiente de validación legal.',
-  noindex: true,
+  description: 'Cómo TyT usa los datos que dejás en los formularios de tytsoftware.com y la medición de anuncios.',
 })
 
 const NOT_FOUND = {

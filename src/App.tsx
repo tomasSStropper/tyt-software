@@ -20,7 +20,6 @@ const SystemPage = lazy(() => import('./pages/SystemPage').then((m) => ({ defaul
 const CapturePage = lazy(() => import('./pages/CapturePage').then((m) => ({ default: m.CapturePage })))
 const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })))
 
-const PRODUCTION_HOSTS = ['www.tytsoftware.com', 'tytsoftware.com']
 const CAPTURE_PATHS = capturePages.map((p) => p.path)
 
 /** Rayas de interferencia sobre el DOM (el lienzo dibuja las suyas). */
@@ -90,10 +89,7 @@ function Shell() {
             <Route path="/condiciones-agenda" element={<LegalPage doc="condiciones-agenda" />} />
             <Route path="/privacidad-redes" element={<LegalPage doc="privacidad-redes" />} />
             <Route path="/condiciones-redes" element={<LegalPage doc="condiciones-redes" />} />
-            {/* borrador: en el dominio de producción no existe hasta que lo apruebe un abogado */}
-            {!PRODUCTION_HOSTS.includes(window.location.hostname) && (
-              <Route path="/privacidad" element={<LegalPage doc="privacidad-sitio" draft />} />
-            )}
+            <Route path="/privacidad" element={<LegalPage doc="privacidad-sitio" />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
