@@ -15,7 +15,7 @@ export type SubmitResult = { ok: true } | { ok: false; fallback: 'mailto' } | { 
  * Inserta el lead en public.leads vía la API REST de Supabase.
  * Sin variables de entorno degrada a mailto: — nunca claves en el código.
  * `fallbackOrigin` se usa solo si la persona llegó sin utm_* en la dirección.
- * Si la base rechaza el envío con origen o empresa, se reintenta sin esos dos campos.
+ * Si la base rechaza la empresa, se reintenta sin ella; si rechaza el origen, sin él.
  */
 export async function submitLead(lead: Lead, fallbackOrigin: Origin = {}): Promise<SubmitResult> {
   const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
@@ -53,9 +53,10 @@ export async function submitLead(lead: Lead, fallbackOrigin: Origin = {}): Promi
     const remembered = readOrigin()
     const origin = Object.keys(remembered).length > 0 ? remembered : fallbackOrigin
     const hasOrigin = Object.keys(origin).length > 0
-    const full = { ...base, ...(company ? { company } : {}), ...(hasOrigin ? { metadata: origin } : {}) }
-    let res = await send(full)
-    if (!res.ok && (company || hasOrigin)) res = await send(base)
+    const withOrigin = hasOrigin ? { ...base, metadata: origin } : base
+    let res = await send(company ? { ...withOrigin, company } : withOrigin)
+    if (!res.ok && company) res = await send(withOrigin)
+    if (!res.ok && hasOrigin) res = await send(base)
     if (!res.ok) return { ok: false, error: `HTTP ${res.status}` }
     return { ok: true }
   } catch (err) {
