@@ -6,6 +6,7 @@ export interface Lead {
   email: string | null
   phone: string | null
   message: string
+  company?: string | null
 }
 
 export type SubmitResult = { ok: true } | { ok: false; fallback: 'mailto' } | { ok: false; error: string }
@@ -14,6 +15,7 @@ export type SubmitResult = { ok: true } | { ok: false; fallback: 'mailto' } | { 
  * Inserta el lead en public.leads vía la API REST de Supabase.
  * Sin variables de entorno degrada a mailto: — nunca claves en el código.
  * `fallbackOrigin` se usa solo si la persona llegó sin utm_* en la dirección.
+ * Si la base rechaza el envío con origen o empresa, se reintenta sin esos dos campos.
  */
 export async function submitLead(lead: Lead, fallbackOrigin: Origin = {}): Promise<SubmitResult> {
   const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
@@ -30,6 +32,7 @@ export async function submitLead(lead: Lead, fallbackOrigin: Origin = {}): Promi
     email: lead.email?.slice(0, 160) ?? null,
     phone: lead.phone?.slice(0, 40) ?? null,
     message: lead.message.slice(0, 2000),
+    company: lead.company?.slice(0, 120) || null,
   }
 
   const send = (body: Record<string, unknown>) =>
@@ -45,11 +48,14 @@ export async function submitLead(lead: Lead, fallbackOrigin: Origin = {}): Promi
     })
 
   try {
-    const base = { ...lead, source: 'web' }
+    const { company, ...rest } = lead
+    const base = { ...rest, source: 'web' }
     const remembered = readOrigin()
     const origin = Object.keys(remembered).length > 0 ? remembered : fallbackOrigin
-    let res = await send(Object.keys(origin).length > 0 ? { ...base, metadata: origin } : base)
-    if (!res.ok && Object.keys(origin).length > 0) res = await send(base)
+    const hasOrigin = Object.keys(origin).length > 0
+    const full = { ...base, ...(company ? { company } : {}), ...(hasOrigin ? { metadata: origin } : {}) }
+    let res = await send(full)
+    if (!res.ok && (company || hasOrigin)) res = await send(base)
     if (!res.ok) return { ok: false, error: `HTTP ${res.status}` }
     return { ok: true }
   } catch (err) {
