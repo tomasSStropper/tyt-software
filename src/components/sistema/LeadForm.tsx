@@ -41,6 +41,7 @@ export function LeadForm() {
       email: isEmail ? reach : null,
       phone: isEmail ? null : reach,
       message,
+      company: business || null,
     })
     if (result.ok) {
       trackMeta('Lead')

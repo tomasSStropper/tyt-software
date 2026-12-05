@@ -64,6 +64,7 @@ export function CaptureForm({
         email: email || null,
         phone: whatsapp || null,
         message,
+        company: business || null,
       },
       utm,
     )
