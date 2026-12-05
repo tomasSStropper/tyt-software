@@ -15,7 +15,10 @@ const DiagnosisPage = lazy(() => import('./pages/DiagnosisPage').then((m) => ({ 
 const ProposalPage = lazy(() => import('./pages/ProposalPage').then((m) => ({ default: m.ProposalPage })))
 const OptOutPage = lazy(() => import('./pages/OptOutPage').then((m) => ({ default: m.OptOutPage })))
 const SitePreviewPage = lazy(() => import('./pages/SitePreviewPage').then((m) => ({ default: m.SitePreviewPage })))
+const SystemPage = lazy(() => import('./pages/SystemPage').then((m) => ({ default: m.SystemPage })))
 const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })))
+
+const PRODUCTION_HOSTS = ['www.tytsoftware.com', 'tytsoftware.com']
 
 /** Rayas de interferencia sobre el DOM (el lienzo dibuja las suyas). */
 const DASHES = [
@@ -29,6 +32,13 @@ function Shell() {
   const { t } = useLang()
   const { pathname } = useLocation()
   const isHome = pathname === '/'
+  if (pathname.replace(/\/+$/, '') === '/sistema') {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-paper" />}>
+        <SystemPage />
+      </Suspense>
+    )
+  }
   if (
     pathname.startsWith('/diagnostico/') ||
     pathname.startsWith('/propuesta/') ||
@@ -69,6 +79,10 @@ function Shell() {
             <Route path="/condiciones-agenda" element={<LegalPage doc="condiciones-agenda" />} />
             <Route path="/privacidad-redes" element={<LegalPage doc="privacidad-redes" />} />
             <Route path="/condiciones-redes" element={<LegalPage doc="condiciones-redes" />} />
+            {/* borrador: en el dominio de producción no existe hasta que lo apruebe un abogado */}
+            {!PRODUCTION_HOSTS.includes(window.location.hostname) && (
+              <Route path="/privacidad" element={<LegalPage doc="privacidad-sitio" draft />} />
+            )}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
